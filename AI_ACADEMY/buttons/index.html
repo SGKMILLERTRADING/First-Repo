@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110e">
+<title>Arena 001 — Controls</title>
+<style>
+  :root{
+    --bg:#14110e; --panel:#1d1913; --panel2:#252017; --line:#3a3227;
+    --ink:#f2ece1; --dim:#a99b86; --amber:#d99a3a; --amber-br:#f0b64f;
+    --green:#5c9e6b; --green-br:#7fc48d; --ok:#7fc48d; --warn:#e0a83e;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overscroll-behavior-y:contain}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 20px) env(safe-area-inset-left)}
+  .wrap{max-width:520px; margin:0 auto; padding:20px 18px 0}
+
+  header{display:flex; align-items:center; gap:11px; margin-bottom:6px}
+  .sigil{width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+    background:linear-gradient(150deg,#3a2c18,#211a11); border:1px solid var(--line);
+    display:grid;place-items:center; font-size:18px}
+  h1{font-size:17px; margin:0; letter-spacing:.2px; font-weight:650}
+  .sub{font-size:12.5px; color:var(--dim); margin-top:2px; letter-spacing:.15px}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);
+    display:inline-block;margin-right:6px;vertical-align:1px;
+    box-shadow:0 0 0 0 rgba(127,196,141,.55); animation:p 2.6s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(127,196,141,.5)}70%{box-shadow:0 0 0 9px rgba(127,196,141,0)}100%{box-shadow:0 0 0 0 rgba(127,196,141,0)}}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:16px; margin-top:16px}
+
+  .btn{position:relative; display:block; width:100%; border:0; cursor:pointer;
+    border-radius:15px; padding:22px 18px; text-align:left; color:#1a1409;
+    font-family:inherit; font-weight:750; letter-spacing:.1px;
+    transition:transform .09s ease, filter .16s ease, box-shadow .16s ease;
+    box-shadow:0 5px 0 rgba(0,0,0,.38), 0 8px 22px rgba(0,0,0,.3)}
+  .btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.38), 0 4px 12px rgba(0,0,0,.3)}
+  .btn[disabled]{filter:saturate(.55) brightness(.92); cursor:default}
+  .b1{background:linear-gradient(160deg,var(--amber-br),var(--amber)); color:#20170a}
+  .b2{background:linear-gradient(160deg,var(--green-br),var(--green)); color:#0d1a10; margin-top:13px}
+
+  .brow{display:flex; align-items:center; gap:13px}
+  .ico{width:40px;height:40px;flex:0 0 40px;border-radius:11px;
+    background:rgba(0,0,0,.19); display:grid; place-items:center; font-size:19px}
+  .btitle{font-size:16.5px; line-height:1.22; display:block}
+  .bdesc{font-size:12.5px; font-weight:520; opacity:.76; display:block; margin-top:3px; line-height:1.35}
+  .tick{position:absolute; inset:0; display:none; place-items:center; border-radius:15px;
+    background:inherit; font-size:30px; font-weight:800}
+  .btn.done .tick{display:grid}
+  .btn.done .brow{opacity:0}
+
+  .preview{margin-top:11px; background:var(--panel2); border:1px solid var(--line);
+    border-radius:11px; padding:11px 12px; font-size:11.5px; color:var(--dim);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; line-height:1.55;
+    word-break:break-word}
+  .preview b{color:var(--amber); font-weight:600}
+
+  h2{font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--dim);
+    margin:0 0 11px; font-weight:700}
+
+  .kv{display:flex; justify-content:space-between; gap:14px; padding:9px 0;
+    border-bottom:1px solid rgba(58,50,39,.55); font-size:13px}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--dim)}
+  .kv span:last-child{text-align:right; font-variant-numeric:tabular-nums}
+
+  .note{font-size:12.5px; line-height:1.62; color:var(--dim); margin:0}
+  .note strong{color:var(--ink); font-weight:620}
+  .warncard{border-color:#4a3a1d; background:#20190f}
+  .warncard h2{color:var(--warn)}
+
+  ol.steps{margin:0; padding-left:20px; font-size:13px; line-height:1.85; color:var(--dim)}
+  ol.steps li{margin-bottom:3px}
+  ol.steps b{color:var(--ink); font-weight:620}
+
+  footer{text-align:center; font-size:11px; color:#6d6253; margin:26px 0 6px; line-height:1.7}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,22px);
+    background:#2a2318; color:var(--ink); border:1px solid var(--line);
+    padding:11px 18px; border-radius:11px; font-size:13px; font-weight:600;
+    opacity:0; pointer-events:none; transition:all .25s ease; z-index:99;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:88vw; text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  #fallback{position:fixed; left:-999px; top:0; opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="sigil">⚒</div>
+    <div>
+      <h1>Arena 001 — Controls</h1>
+      <div class="sub"><span class="pulse"></span>Tap a button · it copies · you send</div>
+    </div>
+  </header>
+
+  <div style="margin-top:18px">
+    <button class="btn b1" id="btnCheck" data-msg="CHECK DROPBOX TASKS — read /Plans/ChatGPT/Arena 001/Tasks/, triage each item against what is already in Reports/, and tell me what is new, stale, or needs my decision. Read-only: make no writes, moves or deletions.">
+      <span class="brow">
+        <span class="ico">📥</span>
+        <span>
+          <span class="btitle">Check Dropbox Tasks</span>
+          <span class="bdesc">Read-only · no files changed</span>
+        </span>
+      </span>
+      <span class="tick">✓ Copied</span>
+    </button>
+
+    <button class="btn b2" id="btnReport" data-msg="ADD REPORT TO DROPBOX — write a report covering the work done since the last report in /Plans/ChatGPT/Arena 001/Reports/, upload it, then verify it by re-reading the file and give me its file ID and size.">
+      <span class="brow">
+        <span class="ico">📤</span>
+        <span>
+          <span class="btitle">Add Report to Dropbox</span>
+          <span class="bdesc">Writes, uploads, verifies the upload</span>
+        </span>
+      </span>
+      <span class="tick">✓ Copied</span>
+    </button>
+  </div>
+
+  <div class="preview" id="pv">
+    <b>Tap a button.</b> The full instruction is copied to your clipboard — paste it into the chat and send.
+  </div>
+
+  <div class="card">
+    <h2>How this works</h2>
+    <ol class="steps">
+      <li>Tap <b>Check</b> or <b>Add Report</b>.</li>
+      <li>The exact instruction is copied — you'll see <b>✓ Copied</b>.</li>
+      <li>Switch to the chat, <b>paste</b>, and send.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">
+      That's the whole loop. The button does the remembering; you do one paste.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Last verified state</h2>
+    <div class="kv"><span>Checked</span><span>28 Nov 2026 · 17:39 UTC</span></div>
+    <div class="kv"><span>Tasks in folder</span><span>1 — already delivered</span></div>
+    <div class="kv"><span>Reports filed</span><span>9</span></div>
+    <div class="kv"><span>Render sign-off</span><span style="color:var(--warn)">pending ×5</span></div>
+    <div class="kv"><span>Credential rotation</span><span style="color:var(--warn)">pending</span></div>
+    <div class="kv"><span>Scheduler</span><span style="color:var(--warn)">none available</span></div>
+  </div>
+
+  <div class="card warncard">
+    <h2>What this page cannot do</h2>
+    <p class="note">
+      <strong>A tap here cannot make me act.</strong> Nothing outside our conversation can start me —
+      not a web page, not a shortcut, not a timer. The page's job is to remove typing, and it does
+      only that. It also stores nothing and sends nothing anywhere; the text goes to your own
+      clipboard and stops there.
+    </p>
+  </div>
+
+  <footer>
+    Arena 001 · Chief of Staff, Operations<br>
+    Bookmark this page — it works offline once loaded.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<textarea id="fallback" readonly></textarea>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast'),
+      pv = document.getElementById('pv'),
+      fb = document.getElementById('fallback'),
+      timer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2100);
+  }
+
+  function legacyCopy(text){
+    try{
+      fb.value = text;
+      fb.removeAttribute('readonly');
+      fb.select();
+      fb.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      fb.setAttribute('readonly','');
+      fb.blur();
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; })
+        .catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function wire(btn){
+    btn.addEventListener('click', function(){
+      var msg = btn.getAttribute('data-msg') || '';
+      copy(msg).then(function(ok){
+        if(ok){
+          btn.classList.add('done');
+          setTimeout(function(){ btn.classList.remove('done'); }, 1500);
+          toast('Copied — paste it into the chat');
+          pv.innerHTML = '<b>Copied to clipboard.</b><br>' + msg.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        }else{
+          toast('Copy blocked — select the text below');
+          pv.innerHTML = '<b>Select and copy this:</b><br>' + msg.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+          pv.style.userSelect = 'all';
+        }
+      });
+    });
+  }
+
+  wire(document.getElementById('btnCheck'));
+  wire(document.getElementById('btnReport'));
+
+  // Keyboard: 1 = check, 2 = report
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    if(e.key === '1') document.getElementById('btnCheck').click();
+    if(e.key === '2') document.getElementById('btnReport').click();
+  });
+})();
+</script>
+</body>
+</html>
