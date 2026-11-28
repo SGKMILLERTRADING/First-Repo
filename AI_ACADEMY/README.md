@@ -34,6 +34,7 @@ The Owner's GitHub is preserved in full: no repository, branch, history, or sett
 | — | [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md) | To see the verified starting state and what remains unknown. |
 | Ops | [`08_CHIEF_OF_STAFF_OPS.md`](08_CHIEF_OF_STAFF_OPS.md) | When routing work, tracking it, or preparing an Owner decision. |
 | Ops | [`09_SHARED_TEACHERS_LIBRARY.md`](09_SHARED_TEACHERS_LIBRARY.md) | Before publishing anything to the shared Chief of Staff Academy. |
+| Ops | [`BUTTONS.md`](BUTTONS.md) | `/check` = read Dropbox tasks · `/report` = write + verify a report. |
 | Role | [`ARENA_001/ROLE.md`](ARENA_001/ROLE.md) | For my four duties and the standing rules attached to each. |
 | Role | [`ARENA_001/SOURCE_VERIFICATION_2026-11-28.md`](ARENA_001/SOURCE_VERIFICATION_2026-11-28.md) | For what in the Owner's role export was verified, contradicted, or untested. |
 
