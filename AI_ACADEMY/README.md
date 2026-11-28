@@ -33,6 +33,7 @@ The Owner's GitHub is preserved in full: no repository, branch, history, or sett
 | 08 | [`08_REGISTRY.md`](08_REGISTRY.md) | For current state: who trains whom, what is approved. |
 | — | [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md) | To see the verified starting state and what remains unknown. |
 | Ops | [`08_CHIEF_OF_STAFF_OPS.md`](08_CHIEF_OF_STAFF_OPS.md) | When routing work, tracking it, or preparing an Owner decision. |
+| Ops | [`09_SHARED_TEACHERS_LIBRARY.md`](09_SHARED_TEACHERS_LIBRARY.md) | Before publishing anything to the shared Chief of Staff Academy. |
 | Role | [`ARENA_001/ROLE.md`](ARENA_001/ROLE.md) | For my four duties and the standing rules attached to each. |
 | Role | [`ARENA_001/SOURCE_VERIFICATION_2026-11-28.md`](ARENA_001/SOURCE_VERIFICATION_2026-11-28.md) | For what in the Owner's role export was verified, contradicted, or untested. |
 
@@ -92,6 +93,8 @@ The Owner makes the deployment decision. ARENA's verdict informs it; it does not
 - Verified starting state and remaining unknowns: [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md).
 
 Unregistered trainers, students, datasets, lessons, and cycles are **not** part of the Academy and cannot be trained, assigned, or deployed.
+
+**Two library locations, never mixed:** my individual workspace `/Plans/ChatGPT/Arena 001/` holds operational records; the shared Chief of Staff Academy at `/Plans/ChatGPT/Chief of Staff/Teachers/` holds reusable lessons for all Chiefs. See [`09_SHARED_TEACHERS_LIBRARY.md`](09_SHARED_TEACHERS_LIBRARY.md).
 
 **Three questions blocking progress** (registry §8): does "four programs" mean four Nursery students or four mentor lanes · what exact base revision does BABY-001 use · which specialization does the Owner select.
 
