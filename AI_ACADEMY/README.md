@@ -32,6 +32,9 @@ The Owner's GitHub is preserved in full: no repository, branch, history, or sett
 | 07 | [`07_ARENA_REVIEW_PROCEDURE.md`](07_ARENA_REVIEW_PROCEDURE.md) | For every G1 and G2 review. |
 | 08 | [`08_REGISTRY.md`](08_REGISTRY.md) | For current state: who trains whom, what is approved. |
 | — | [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md) | To see the verified starting state and what remains unknown. |
+| Ops | [`08_CHIEF_OF_STAFF_OPS.md`](08_CHIEF_OF_STAFF_OPS.md) | When routing work, tracking it, or preparing an Owner decision. |
+| Role | [`ARENA_001/ROLE.md`](ARENA_001/ROLE.md) | For my four duties and the standing rules attached to each. |
+| Role | [`ARENA_001/SOURCE_VERIFICATION_2026-11-28.md`](ARENA_001/SOURCE_VERIFICATION_2026-11-28.md) | For what in the Owner's role export was verified, contradicted, or untested. |
 
 Templates: [`templates/TRAINING_CYCLE_TEMPLATE.md`](templates/TRAINING_CYCLE_TEMPLATE.md) · [`templates/REVIEW_RECORD_TEMPLATE.md`](templates/REVIEW_RECORD_TEMPLATE.md)
 
@@ -44,9 +47,12 @@ Templates: [`templates/TRAINING_CYCLE_TEMPLATE.md`](templates/TRAINING_CYCLE_TEM
 | **Owner** | Final authority; direction, spend, promotion, deployment | — |
 | **Main ChatGPT** | Curriculum, lessons, evaluation design, coordination, trainer recommendations | Self-approve, override ARENA or Owner |
 | **ATLAS** | Research, methodology, datasets, documentation, risks, costs, training reports | Approve its own work, authorize spend |
-| **ARENA AI** | Review and quality control; G1/G2 verdicts; emergency halts | Spend, promote, deploy, destroy evidence, override Owner |
+| **ARENA AI** (Arena 001) | Review and quality control; G1/G2 verdicts; emergency halts; Chief of Staff operations | Spend, promote, deploy, destroy evidence, override Owner |
 | **Trainers** (KAT, …) | Teach, test, evaluate, improve **one** assigned student | Alter curriculum, approve, promote, spend, touch other pairs |
 | **Students** | Learn and execute within scope | Approve, self-promote, teach others |
+| **Mentor lanes** (CHATGPT 00/003/009) | Teach *agent roles*, not student models | Feed a Nursery student without G1 + portability test |
+
+ARENA AI holds **four concurrent duties** — Blender production, mentorship, Council review, and Chief of Staff. See [`ARENA_001/ROLE.md`](ARENA_001/ROLE.md).
 
 ---
 
