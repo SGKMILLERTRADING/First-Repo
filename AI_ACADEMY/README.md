@@ -31,6 +31,7 @@ The Owner's GitHub is preserved in full: no repository, branch, history, or sett
 | 06 | [`06_CONTINUITY_AND_SCALING.md`](06_CONTINUITY_AND_SCALING.md) | When capacity changes, or the Academy grows. |
 | 07 | [`07_ARENA_REVIEW_PROCEDURE.md`](07_ARENA_REVIEW_PROCEDURE.md) | For every G1 and G2 review. |
 | 08 | [`08_REGISTRY.md`](08_REGISTRY.md) | For current state: who trains whom, what is approved. |
+| — | [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md) | To see the verified starting state and what remains unknown. |
 
 Templates: [`templates/TRAINING_CYCLE_TEMPLATE.md`](templates/TRAINING_CYCLE_TEMPLATE.md) · [`templates/REVIEW_RECORD_TEMPLATE.md`](templates/REVIEW_RECORD_TEMPLATE.md)
 
@@ -77,12 +78,16 @@ The Owner makes the deployment decision. ARENA's verdict informs it; it does not
 
 ## Current state
 
-- Academy structure established 2026-11-28.
-- **T-01 / KAT** recorded as an existing program; its gates apply from this date forward.
-- Trainers T-02 … T-04 and student technical profiles are `UNCONFIRMED` pending Council/Owner facts — see [`08_REGISTRY.md`](08_REGISTRY.md) §8.
-- No lessons, datasets, cycles, or checkpoints registered yet.
+- Academy structure established 2026-11-28; registry corrected to v1.1 after live verification.
+- **One student exists:** `S-01 / BABY-001` = `Qwen/Qwen3-1.7B` (Apache 2.0), **NOT STARTED**, zero checkpoints, no baseline.
+- **One trainer exists:** KAT, assigned to BABY-001.
+- **Mentor lanes are a different track** — CHATGPT 00/003/009 and Arena 001 teach agent roles, not student models, and hold no Nursery records. See [`08`](08_REGISTRY.md) §2.
+- No lessons, datasets, cycles, or checkpoints registered yet. No lesson in the estate is cleared for training.
+- Verified starting state and remaining unknowns: [`BASELINE_SNAPSHOT_2026-11-28.md`](BASELINE_SNAPSHOT_2026-11-28.md).
 
 Unregistered trainers, students, datasets, lessons, and cycles are **not** part of the Academy and cannot be trained, assigned, or deployed.
+
+**Three questions blocking progress** (registry §8): does "four programs" mean four Nursery students or four mentor lanes · what exact base revision does BABY-001 use · which specialization does the Owner select.
 
 ---
 
