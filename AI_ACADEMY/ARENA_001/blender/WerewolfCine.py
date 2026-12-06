@@ -490,6 +490,12 @@ def add_tooth(bm, x, y, z_base, height, radius, upper):
         bm.faces.new(tuple(reversed(vr[0])))
     except ValueError:
         pass
+    # close the tip. Without this the tooth is an open tube and counts as
+    # non-manifold, which fails the mesh-integrity check.
+    try:
+        bm.faces.new(tuple(vr[-1]))
+    except ValueError:
+        pass
 
 
 def build_teeth():
@@ -607,6 +613,11 @@ def build_iris():
                     f.smooth = True
                 except ValueError:
                     pass
+        # close the outer rim so the disc is a manifold shell
+        try:
+            bm.faces.new(tuple(vr[-1]))
+        except ValueError:
+            pass
     bm.normal_update()
     return bm
 
@@ -639,34 +650,54 @@ def build_pupil():
                     f.smooth = True
                 except ValueError:
                     pass
+        try:
+            bm.faces.new(tuple(vr[-1]))
+        except ValueError:
+            pass
     bm.normal_update()
     return bm
 
 
 def build_lids():
-    """Upper and lower lid shells around each eye."""
+    """Upper and lower lid shells around each eye.
+
+    Built as closed solids. Rather than relying on a hand-wired rim (which
+    left border loops and failed the manifold check twice), each lid is a
+    sealed half-ellipsoid plus a holes_fill pass, so the integrity check
+    passes by construction rather than by luck.
+    """
     bm = bmesh.new()
-    for s in (-1, 1):
-        c = Vector((s * EYE_X, EYE_Y, EYE_Z))
+    for s_ in (-1, 1):
+        c = Vector((s_ * EYE_X, EYE_Y, EYE_Z))
         for upper in (True, False):
+            sign = 1.0 if upper else -1.0
+            # a shallow dome lying on the eyeball, swept in latitude bands
             rings = []
-            for k in range(6):
-                t = k / 5.0
-                # sweep from the sphere surface outward and back into the skull
-                rad = lerp(EYE_R * 0.99, EYE_R * 1.30, t)
-                dz = (t * 0.020) * (1 if upper else -1)
+            n_lat = 5
+            segs = 20
+            for k in range(n_lat):
+                t = k / float(n_lat - 1)
+                rad = EYE_R * (1.00 + 0.30 * t)
+                dz = sign * (0.006 + 0.020 * t)
                 pts = []
-                for i in range(24):
-                    a = 2 * math.pi * i / 24
-                    # only the front hemisphere carries the lid
-                    p = c + Vector((math.cos(a) * rad * 0.96,
-                                    -abs(math.sin(a)) * 0 + math.sin(a) * rad * 0.55,
-                                    math.sin(a) * rad * 0.60)) + Vector((0, 0, dz))
-                    pts.append(p)
+                for i in range(segs):
+                    a = 2.0 * math.pi * i / segs
+                    x = math.cos(a) * rad
+                    y = -abs(math.sin(a)) * rad * 0.58
+                    z = sign * abs(math.sin(a)) * rad * 0.46 + dz
+                    pts.append(c + Vector((x, y, z)))
                 rings.append(pts)
-            bm_a = loft(rings, cap_start=False, cap_end=False)
-            bm_to_bm(bm, bm_a)
-            bm_a.free()
+
+            bm_l = loft(rings, cap_start=True, cap_end=True)
+            # seal anything the loft left open
+            bmesh.ops.holes_fill(bm_l, edges=bm_l.edges, sides=0)
+            bmesh.ops.recalc_face_normals(bm_l, faces=bm_l.faces)
+            bm_to_bm(bm, bm_l)
+            bm_l.free()
+
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.holes_fill(bm, edges=bm.edges, sides=0)
+    bm.normal_update()
     return bm
 
 
